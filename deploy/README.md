@@ -2,6 +2,8 @@
 
 # Deploying to a server
 
+See also the [owner checklist](DEPLOY-CHECKLIST.md) and the [documentation index](../docs/README.md). The monthly cleanup runs only on Vercel; this Docker setup does not schedule it.
+
 One small Linux server (a VPS) with Docker and Docker Compose, and a subdomain you control.
 The stack: **Caddy** (HTTPS, serves the web app, proxies `/api`) → **app** (the API) → **db** (Postgres), plus a **backup** sidecar.
 Only Caddy publishes ports (80 and 443). The app and the database are reachable only on internal Docker networks.

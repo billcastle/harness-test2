@@ -1,6 +1,6 @@
 # Expense tracker server
 
-Fastify + Postgres API. Design: `../docs/designs/expense-tracker.md`.
+Fastify + Postgres API. Design: `../docs/designs/expense-tracker.md`. Docs: [API reference](../docs/reference-api.md), [configuration](../docs/reference-configuration.md), [import rules](../docs/reference-import-and-categorising.md), [architecture](../docs/explanation-architecture.md), [monthly cleanup](../docs/explanation-recurring-and-monthly-cleanup.md).
 
 ## Run locally
 
@@ -27,6 +27,7 @@ npm start                                         # migrations run on start; lis
 | `COOKIE_INSECURE_DEV` | no | `1` = plain `session` cookie without `Secure` (local http only) |
 | `TRUST_PROXY` | no | `true` (Vercel) or comma-separated proxy address/CIDR whose `X-Forwarded-For` is trusted (the Caddy hop). Unset = use the socket address |
 | `RATE_LIMIT_PER_MINUTE` | no | Requests per IP per minute, default 600 |
+| `CRON_SECRET` | Vercel only | Bearer secret for the monthly cleanup (`GET /api/cron/monthly`); unset means the cleanup always answers 401 |
 | `HOST`, `PORT` | no | Default `127.0.0.1:3000` |
 
 ## Authentication
@@ -42,6 +43,10 @@ npm start                                         # migrations run on start; lis
 `POST /api/import/parse` takes the PDF as the raw body (`Content-Type: application/pdf`, optional `?bank=gcash|bpi|maribank`) and returns a preview (nothing is saved). `POST /api/import/confirm` saves a batch idempotently by `batchId`. `GET /api/import/batches` and `DELETE /api/import/batches/:id` list and undo imports. Parsers are in `src/import/parsers`, classification rules in `src/import/rules.json`.
 
 Tests use synthetic statements (`test/fixtures`). `test/real-statements.test.ts` also runs the real parsers on `../statements/*.pdf` when those private files exist, and is skipped otherwise.
+
+## Monthly cleanup
+
+`src/maintenance/monthly.ts` categorizes leftovers, turns repeating charges into recurring expenses, tidies descriptions, learns merchants and purges old rows. On Vercel it runs from a cron entry (`src/vercel.ts`, schedule in `../deploy/build-vercel.mjs`). See [the explanation](../docs/explanation-recurring-and-monthly-cleanup.md).
 
 ## Known gaps (tracked in the design doc)
 
