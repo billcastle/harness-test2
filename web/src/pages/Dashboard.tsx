@@ -139,7 +139,7 @@ function RecurringSection({ recurring }: { recurring: Summary['recurring'] }) {
               <TableRow key={r.id} data-recurring={r.description}>
                 <TableCell className="whitespace-normal break-words">{r.description}</TableCell>
                 <TableCell className="hidden sm:table-cell">{r.categoryName}</TableCell>
-                <TableCell className="text-muted-foreground">{r.frequency === 'yearly' ? `${amountLabel(r)}, a twelfth each month` : amountLabel(r)}</TableCell>
+                <TableCell className="whitespace-normal text-muted-foreground sm:whitespace-nowrap">{r.frequency === 'yearly' ? `${amountLabel(r)}, a twelfth each month` : amountLabel(r)}</TableCell>
                 <TableCell className="text-right tabular-nums">{formatPeso(r.costCentavos)}</TableCell>
               </TableRow>
             ))}
