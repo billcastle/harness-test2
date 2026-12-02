@@ -105,7 +105,7 @@ export function KeyFindings({ data, onReviewUncategorized }: { data: Summary; on
   const top = i.topExpenses ?? [];
 
   return (
-    <section aria-labelledby="findings-title" className="grid gap-4 sm:gap-6">
+    <section aria-labelledby="findings-title" className="grid grid-cols-1 gap-4 sm:gap-6">
       <h2 id="findings-title" className="text-xl font-semibold tracking-tight">Key findings</h2>
 
       {largest && (

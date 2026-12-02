@@ -140,7 +140,7 @@ export function TransactionsPage({ showRange = true }: { showRange?: boolean }) 
   const clearFilters = () => patch({ q: null, category: null, date: null, page: null });
 
   return (
-    <div className="grid gap-8">
+    <div className="grid grid-cols-1 gap-8">
       {batchId ? (
         <Alert className="flex flex-wrap items-center justify-between gap-4 p-5">
           <span>Showing the transactions from that import{data ? ` (${data.total})` : ''}.</span>

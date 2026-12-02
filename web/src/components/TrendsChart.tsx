@@ -67,7 +67,7 @@ export function TrendsChart({ trends, thisMonth }: { trends: Trends; thisMonth: 
 
   if (asTable) {
     return (
-      <div className="grid gap-4">
+      <div className="grid grid-cols-1 gap-4">
         {sentence && <p className="text-muted-foreground">{sentence}</p>}
         <div className="overflow-x-auto">
           <table className="w-full text-left" data-testid="trends-table">
@@ -96,7 +96,7 @@ export function TrendsChart({ trends, thisMonth }: { trends: Trends; thisMonth: 
   }
 
   return (
-    <div className="grid gap-4">
+    <div className="grid grid-cols-1 gap-4">
       {sentence && <p className="text-muted-foreground" data-testid="trend-sentence">{sentence}</p>}
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label} className="w-full" data-testid="trends-chart">
         {[0, 0.25, 0.5, 0.75, 1].map((f) => (

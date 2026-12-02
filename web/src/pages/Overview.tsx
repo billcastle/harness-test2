@@ -20,7 +20,7 @@ export function OverviewPage() {
     });
 
   return (
-    <div className="grid gap-10">
+    <div className="grid grid-cols-1 gap-10">
       {!batch && <RangeControl range={range} onChange={setRange} />}
       {!batch && <DashboardPage showRange={false} />}
       <section id="transactions" aria-labelledby="transactions-title" className="grid scroll-mt-6 gap-6">

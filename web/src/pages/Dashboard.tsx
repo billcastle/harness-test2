@@ -38,7 +38,7 @@ export function DashboardPage({ showRange = true }: { showRange?: boolean }) {
   };
 
   return (
-    <div className="grid gap-8 sm:gap-10">
+    <div className="grid grid-cols-1 gap-8 sm:gap-10">
       {showRange && <RangeControl range={range} onChange={setRange} />}
 
       {query.isError && !data ? (
@@ -115,7 +115,7 @@ export function DashboardPage({ showRange = true }: { showRange?: boolean }) {
 function RecurringSection({ recurring }: { recurring: Summary['recurring'] }) {
   const biggest = recurring.items.reduce((b, r) => (r.costCentavos > b.costCentavos ? r : b));
   return (
-    <section aria-labelledby="recurring-title" className="grid gap-4 sm:gap-6" data-testid="recurring-card">
+    <section aria-labelledby="recurring-title" className="grid grid-cols-1 gap-4 sm:gap-6" data-testid="recurring-card">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 id="recurring-title" className="text-xl font-semibold tracking-tight">Recurring in this period</h2>
         <Link to="/recurring" className="font-medium text-primary underline underline-offset-4">Manage</Link>
