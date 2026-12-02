@@ -59,7 +59,7 @@ export function App() {
       </header>
       <nav aria-label="Main" className="mb-6 flex flex-wrap gap-2 sm:mb-10 sm:gap-3">
         {[{ to: '/', label: 'Overview', range: true }, { to: '/recurring', label: 'Recurring', range: false }, { to: '/import', label: 'Import', range: false }, { to: '/categories', label: 'Categories', range: false }].map(({ to, label, range }) => (
-          <NavLink key={to} to={{ pathname: to, search: range ? rangeSearch : '' }} end={to === '/'} className={({ isActive }) => `inline-flex h-10 items-center rounded-full px-3 text-sm font-medium sm:h-11 sm:px-6 sm:text-base transition-colors ${isActive ? 'bg-primary text-primary-foreground' : 'bg-muted text-foreground hover:bg-muted/70'}`}>
+          <NavLink key={to} to={{ pathname: to, search: range ? rangeSearch : '' }} end={to === '/'} className={({ isActive }) => `inline-flex h-11 items-center rounded-full px-3 text-sm font-medium sm:h-11 sm:px-6 sm:text-base transition-colors ${isActive ? 'bg-primary text-primary-foreground' : 'bg-muted text-foreground hover:bg-muted/70'}`}>
             {label}
           </NavLink>
         ))}

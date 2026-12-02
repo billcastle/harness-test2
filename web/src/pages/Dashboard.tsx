@@ -96,7 +96,7 @@ export function DashboardPage({ showRange = true }: { showRange?: boolean }) {
                 <CardTitle>Spending over time</CardTitle>
                 <div className="flex gap-2" role="group" aria-label="Months shown">
                   {[6, 12].map((m) => (
-                    <Button key={m} type="button" size="sm" variant={trendMonths === m ? 'default' : 'outline'} aria-pressed={trendMonths === m} onClick={() => setTrendMonths(m)}>{m} months</Button>
+                    <Button key={m} type="button" size="sm" className="max-sm:h-11" variant={trendMonths === m ? 'default' : 'outline'} aria-pressed={trendMonths === m} onClick={() => setTrendMonths(m)}>{m} months</Button>
                   ))}
                 </div>
               </CardHeader>
@@ -118,7 +118,7 @@ function RecurringSection({ recurring }: { recurring: Summary['recurring'] }) {
     <section aria-labelledby="recurring-title" className="grid grid-cols-1 gap-4 sm:gap-6" data-testid="recurring-card">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 id="recurring-title" className="text-xl font-semibold tracking-tight">Recurring in this period</h2>
-        <Link to="/recurring" className="font-medium text-primary underline underline-offset-4">Manage</Link>
+        <Link to="/recurring" className="inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-4">Manage</Link>
       </div>
       <div className="grid grid-cols-2 gap-3 sm:gap-5">
         <Stat label="Total recurring" value={formatPeso(recurring.totalCentavos)} detail={`${recurring.items.length} ${recurring.items.length === 1 ? 'bill' : 'bills'}`} testId="recurring-total" />
@@ -129,7 +129,7 @@ function RecurringSection({ recurring }: { recurring: Summary['recurring'] }) {
           <TableHeader>
             <TableRow>
               <TableHead>Description</TableHead>
-              <TableHead>Category</TableHead>
+              <TableHead className="hidden sm:table-cell">Category</TableHead>
               <TableHead>Billed</TableHead>
               <TableHead className="text-right">This period</TableHead>
             </TableRow>
@@ -138,7 +138,7 @@ function RecurringSection({ recurring }: { recurring: Summary['recurring'] }) {
             {recurring.items.map((r) => (
               <TableRow key={r.id} data-recurring={r.description}>
                 <TableCell className="whitespace-normal break-words">{r.description}</TableCell>
-                <TableCell>{r.categoryName}</TableCell>
+                <TableCell className="hidden sm:table-cell">{r.categoryName}</TableCell>
                 <TableCell className="text-muted-foreground">{r.frequency === 'yearly' ? `${amountLabel(r)}, a twelfth each month` : amountLabel(r)}</TableCell>
                 <TableCell className="text-right tabular-nums">{formatPeso(r.costCentavos)}</TableCell>
               </TableRow>
@@ -146,7 +146,9 @@ function RecurringSection({ recurring }: { recurring: Summary['recurring'] }) {
           </TableBody>
           <TableFooter>
             <TableRow>
-              <TableCell colSpan={3}>Total recurring</TableCell>
+              <TableCell>Total recurring</TableCell>
+              <TableCell className="hidden sm:table-cell" />
+              <TableCell />
               <TableCell className="text-right tabular-nums">{formatPeso(recurring.totalCentavos)}</TableCell>
             </TableRow>
           </TableFooter>
