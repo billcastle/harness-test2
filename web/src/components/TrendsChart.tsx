@@ -1,12 +1,11 @@
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
+import { useIsMobile } from '../hooks';
 import type { Trends } from '../lib/api';
 import { MONTHS } from '../lib/dates';
 import { formatPeso } from '../lib/money';
 
-const W = 640;
 const H = 260;
-const PAD = { top: 12, right: 8, bottom: 28, left: 52 };
 const MAX_SERIES = 6;
 const OTHER_COLOR = '#94a3b8';
 
@@ -33,18 +32,23 @@ function group(series: Trends['series']): Trends['series'] {
   return [...series.slice(0, MAX_SERIES), { categoryId: -1, name: 'Other', color: OTHER_COLOR, centavos: rest[0]!.centavos.map((_, i) => rest.reduce((s, c) => s + c.centavos[i]!, 0)) }];
 }
 
-/** "November 2026 is 18% above your average of the 5 months before", or nothing when there is nothing honest to compare. */
+/**
+ * "November 2026 was 18% above your average of ₱X over the 4 months before". The month still running is left out of the
+ * comparison (two days of spending against whole months always reads as a collapse), so it compares the last full month.
+ */
 export function trendSentence(t: Trends, thisMonth: string): string | null {
-  const n = t.totals.length;
-  const prior = t.totals.slice(0, -1);
+  const running = t.months[t.months.length - 1] === thisMonth;
+  const totals = running ? t.totals.slice(0, -1) : t.totals;
+  const months = running ? t.months.slice(0, -1) : t.months;
+  const n = totals.length;
+  const prior = totals.slice(0, -1);
   const avg = prior.reduce((s, v) => s + v, 0) / (prior.length || 1);
   if (n < 3 || avg <= 0) return null;
-  const last = t.totals[n - 1]!;
+  const last = totals[n - 1]!;
   const pct = Math.round((Math.abs(last - avg) / avg) * 100);
-  const label = monthName(t.months[n - 1]!, true);
-  const running = t.months[n - 1] === thisMonth ? ' so far' : '';
-  if (pct === 0) return `${label}${running} is right on your ${n - 1}-month average.`;
-  return `${label}${running} is ${pct}% ${last > avg ? 'above' : 'below'} your average of ${formatPeso(Math.round(avg))} over the ${n - 1} months before.`;
+  const label = monthName(months[n - 1]!, true);
+  if (pct === 0) return `${label} was right on your ${n - 1}-month average.`;
+  return `${label} was ${pct}% ${last > avg ? 'above' : 'below'} your average of ${formatPeso(Math.round(avg))} over the ${n - 1} months before.`;
 }
 
 /**
@@ -53,6 +57,10 @@ export function trendSentence(t: Trends, thisMonth: string): string | null {
  */
 export function TrendsChart({ trends, thisMonth }: { trends: Trends; thisMonth: string }) {
   const [asTable, setAsTable] = useState(false);
+  // a phone gets a narrower drawing so the text stays at its real size instead of shrinking to ~6px
+  const narrow = useIsMobile();
+  const W = narrow ? 360 : 640;
+  const PAD = { top: 12, right: 8, bottom: 28, left: narrow ? 44 : 52 };
   const series = group(trends.series);
   const n = trends.months.length;
   const positives = trends.months.map((_, i) => series.reduce((s, c) => s + Math.max(0, c.centavos[i]!), 0));
@@ -121,7 +129,7 @@ export function TrendsChart({ trends, thisMonth }: { trends: Trends; thisMonth: 
                 acc += v;
                 return seg;
               })}
-              <text x={x + barW / 2} y={y(acc) - 5} textAnchor="middle" fontSize={11} fill="var(--foreground)" className="tabular-nums">{acc > 0 ? compact(trends.totals[i]!) : ''}</text>
+              <text x={x + barW / 2} y={y(acc) - 5} textAnchor="middle" fontSize={11} display={slot < 42 ? 'none' : undefined} fill="var(--foreground)" className="tabular-nums">{acc > 0 ? compact(trends.totals[i]!) : ''}</text>
               <text x={x + barW / 2} y={H - 8} textAnchor="middle" fontSize={12} fill="var(--muted-foreground)" fontWeight={m === trends.months[n - 1] ? 600 : 400}>{monthName(m)}</text>
             </g>
           );

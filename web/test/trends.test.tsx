@@ -10,14 +10,18 @@ const trends = (totalsByCat: Record<string, number[]>, months = ['2026-08', '202
 };
 
 describe('trendSentence', () => {
-  it('compares the latest month with the average of the ones before, and says so when it is still running', () => {
+  it('compares the latest full month with the average of the ones before it', () => {
     const t = trends({ Food: [100_00, 100_00, 100_00, 150_00] });
-    expect(trendSentence(t, '2026-12')).toBe('November 2026 is 50% above your average of ₱100.00 over the 3 months before.');
-    expect(trendSentence(t, '2026-11')).toContain('November 2026 so far is 50% above');
+    expect(trendSentence(t, '2026-12')).toBe('November 2026 was 50% above your average of ₱100.00 over the 3 months before.');
     expect(trendSentence(trends({ Food: [100_00, 100_00, 100_00, 50_00] }), '2026-12')).toContain('50% below');
+  });
+  it('leaves out the month still running, which would always look like a collapse', () => {
+    const t = trends({ Food: [100_00, 100_00, 150_00, 10_00] });
+    expect(trendSentence(t, '2026-11')).toBe('October 2026 was 50% above your average of ₱100.00 over the 2 months before.');
   });
   it('says nothing without a history to compare with', () => {
     expect(trendSentence(trends({ Food: [0, 0, 0, 50_00] }), '2026-12')).toBeNull();
+    expect(trendSentence(trends({ Food: [100_00, 100_00, 10_00] }, ['2026-09', '2026-10', '2026-11']), '2026-11')).toBeNull(); // only two full months
     expect(trendSentence(trends({ Food: [10_00, 20_00] }, ['2026-10', '2026-11']), '2026-12')).toBeNull();
   });
 });
