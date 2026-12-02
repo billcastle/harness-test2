@@ -79,6 +79,13 @@ describe('add', () => {
     expect(toast).toHaveBeenCalledWith('Added Travel.', expect.anything());
   });
 
+  it('offers a colour no existing category uses, so new categories look different in charts', async () => {
+    setup(); // the fake categories use #16a34a (green) and #2563eb (blue), which are the first palette colour and the fourth
+    await screen.findByText('Food');
+    const swatch = screen.getByRole('button', { name: 'Choose a color for the new category' });
+    expect(swatch).toHaveStyle({ backgroundColor: 'rgb(13, 148, 136)' }); // teal: the first one nobody has
+  });
+
   it('Enter in the name field adds it too', async () => {
     const { user } = setup();
     await screen.findByRole('heading', { name: /Your categories/ });

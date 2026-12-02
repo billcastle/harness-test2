@@ -65,7 +65,10 @@ function ColorPicker({ value, label, onPick }: { value: string; label: string; o
 function AddCategory() {
   const { create } = useCategoryMutations();
   const [name, setName] = useState('');
-  const [color, setColor] = useState(PALETTE[0]!.hex);
+  // until one is picked, offer the first palette colour no category uses yet, so new categories are told apart in charts
+  const taken = new Set((useCategories().data ?? []).map((x) => x.color.toLowerCase()));
+  const [picked, setColor] = useState<string | null>(null);
+  const color = picked ?? (PALETTE.find((p) => !taken.has(p.hex.toLowerCase())) ?? PALETTE[0]!).hex;
   const [error, setError] = useState<string | null>(null);
 
   async function submit(e: FormEvent) {
@@ -76,6 +79,7 @@ function AddCategory() {
       await create.mutateAsync({ name: name.trim(), color });
       toast(`Added ${name.trim()}.`, { duration: 4000 });
       setName('');
+      setColor(null);
       setError(null);
     } catch (err) {
       setError(errorText(err));
